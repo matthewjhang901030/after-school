@@ -32,28 +32,28 @@
       ]),
       onboardingSlot,
       el('div', { className: 'bento-grid' }, [
-        el('div', { className: 'bento-block bento-block--large' }, [
+        el('div', { className: 'bento-block bento-block--large liquid-glass' }, [
           el('p', { className: 'text-muted', text: t('empty.attempts') }),
           el('div', { style: 'display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto;' }, [
-            el('a', { className: 'btn btn-primary', href: '#/review' }, [
+            el('a', { className: 'btn btn-primary gel-interactive', href: '#/review' }, [
               el('span', { className: 'btn-label', text: t('review.title') }),
             ]),
-            el('a', { className: 'btn btn-secondary', href: '#/games' }, [
+            el('a', { className: 'btn btn-secondary gel-interactive', href: '#/games' }, [
               el('span', { className: 'btn-label', text: t('games.title') }),
             ]),
           ]),
         ]),
-        el('div', { className: 'bento-block' }, [
+        el('div', { className: 'bento-block liquid-glass' }, [
           el('h2', { className: 'text-small text-muted', text: t('dashboard.loop_step') }),
           el('p', { className: 'text-small', text: 'Learn → Play → Mistake → AI → Review' }),
-          el('a', { className: 'btn btn-ghost', href: '#/stats', style: 'align-self: flex-start; margin-top: auto;' }, [
+          el('a', { className: 'btn btn-ghost gel-interactive', href: '#/stats', style: 'align-self: flex-start; margin-top: auto;' }, [
             el('span', { className: 'btn-label', text: t('stats.title') }),
           ]),
         ]),
-        el('div', { className: 'bento-block' }, [
+        el('div', { className: 'bento-block liquid-glass' }, [
           el('h2', { className: 'text-small text-muted', text: t('stamps.title') }),
           el('p', { className: 'text-muted text-small', text: t('empty.stamps') }),
-          el('a', { className: 'btn btn-ghost', href: '#/stamps', style: 'align-self: flex-start; margin-top: auto;' }, [
+          el('a', { className: 'btn btn-ghost gel-interactive', href: '#/stamps', style: 'align-self: flex-start; margin-top: auto;' }, [
             el('span', { className: 'btn-label', text: t('stamps.title') }),
           ]),
         ]),

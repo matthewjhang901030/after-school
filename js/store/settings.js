@@ -17,6 +17,7 @@
   const DEFAULTS = {
     language: 'zh-TW',                 // 'zh-TW' | 'en'
     theme: 'auto',                     // 'auto' | 'light' | 'dark'
+    glassBlur: 7,                      // number (2–20 px) — --lg-blur
     dailyNewWords: 10,                 // number (5–30)
     periodsPerDay: 3,                  // 2 | 3 | 4
     autoPlayPronunciation: false,      // boolean

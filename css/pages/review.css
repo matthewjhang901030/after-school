@@ -105,15 +105,21 @@
   padding: var(--space-2) var(--space-2);
   border-radius: var(--radius-md);
   border: 1.5px solid var(--line-strong);
-  background: var(--surface);
+  background: var(--lg-tint-elevated);
   color: var(--ink);
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+  box-shadow: var(--shadow-1);
+  transition: background-color 140ms var(--spring-smooth), border-color 140ms var(--spring-smooth), transform 280ms var(--spring-gel), opacity 140ms ease;
 }
 
 .rate-btn:hover:not(:disabled) {
-  background: var(--bg);
+  transform: translateY(-1px);
+  border-color: var(--ink);
+}
+
+.rate-btn:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .rate-btn:disabled {
@@ -160,13 +166,16 @@
 
 /* ── End screen summary ────────────────────────────────────── */
 .review-summary {
+  position: relative;
   max-width: 560px;
   margin: 0 auto;
-  background: var(--surface);
+  background: var(--lg-tint);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -191,7 +200,7 @@
   padding: var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: var(--bg);
+  background: var(--lg-tint-elevated);
 }
 
 .review-stat-num {
@@ -218,13 +227,16 @@
 
 /* ── Empty / no-due state ──────────────────────────────────── */
 .review-empty {
+  position: relative;
   max-width: 560px;
   margin: 0 auto;
-  background: var(--surface);
+  background: var(--lg-tint);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -241,12 +253,15 @@
 
 /* ── 3-step First-Visit Onboarding ─────────────────────────── */
 .onboarding-card {
-  background: var(--surface);
-  border: 1.5px solid var(--line-strong);
+  position: relative;
+  background: var(--lg-tint);
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
   margin-bottom: var(--space-6);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -335,7 +350,7 @@
   padding: var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: var(--bg);
+  background: var(--lg-tint-elevated);
   font-size: var(--text-small);
 }
 

@@ -275,7 +275,7 @@
         _root.replaceChildren(
           el('main', { className: 'page-container', role: 'main', id: 'main-content' }, [
             buildHeader('0 / 0'),
-            el('section', { className: 'review-empty', 'data-review-state': 'empty' }, [
+            el('section', { className: 'review-empty liquid-glass', 'data-review-state': 'empty' }, [
               App.stamp
                 ? App.stamp.create({ title: _t('review.stamp_all_clear'), sub: App.date.todayKey(), animate: false })
                 : null,
@@ -324,7 +324,7 @@
         _root.replaceChildren(
           el('main', { className: 'page-container', role: 'main', id: 'main-content' }, [
             buildHeader(`${total} / ${total}`),
-            el('section', { className: 'review-summary', 'data-review-state': 'done' }, [
+            el('section', { className: 'review-summary liquid-glass', 'data-review-state': 'done' }, [
               App.stamp
                 ? App.stamp.create({ title: _t('review.stamp_done'), sub: App.date.todayKey(), animate: true })
                 : null,

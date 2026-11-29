@@ -181,6 +181,9 @@
       if (isMatch) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
+    if (App.glass && typeof App.glass.syncNavLens === 'function') {
+      App.glass.syncNavLens();
+    }
   }
 
   function _showExitConfirm(onConfirm, onCancel) {

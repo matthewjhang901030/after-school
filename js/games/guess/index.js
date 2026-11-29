@@ -588,7 +588,7 @@
           el('h1', { className: 'page-title', text: _t('games.guess.name') }),
           best !== null ? el('span', { className: 'wall-best-pill', text: `${_t('games.personal_best')} ${best}` }) : null,
         ]),
-        el('section', { className: 'guess-start-hero' }, [
+        el('section', { className: 'guess-start-hero liquid-glass' }, [
           el('p', { className: 'text-body', style: 'margin: 0;', text: _t('guess.rules_short') }),
           el('div', { className: 'guess-rule-pills' }, [
             el('span', { className: 'guess-meta-pill', text: _t('guess.rule_cards') }),
@@ -725,7 +725,7 @@
         },
       }, [App.icons ? App.icons.svg('speaker', 'icon') : el('span', { text: '♪' })]);
 
-      const targetCardEl = el('section', { className: 'guess-target-card' }, [
+      const targetCardEl = el('section', { className: 'guess-target-card liquid-glass-thick' }, [
         el('div', { className: 'guess-target-head' }, [
           el('div', {}, [
             el('div', { className: 'guess-target-word-row' }, [
@@ -965,7 +965,7 @@
         : null;
 
       return el('main', { className: 'page-container', role: 'main', id: 'main-content' }, [
-        el('section', { className: 'guess-end-hero', 'data-guess-end': 'true' }, [
+        el('section', { className: 'guess-end-hero liquid-glass', 'data-guess-end': 'true' }, [
           el('div', { className: 'stamp', text: stampText }),
           el('h1', { className: 'page-title', style: 'margin: var(--space-3) 0 var(--space-1);', text: _t('guess.end_title') }),
           el('p', { className: 'text-muted', text: _t('guess.end_summary', { score: totalScore, won: wonCount, total: sessionHistory.length }) }),

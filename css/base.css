@@ -4,9 +4,11 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  background-color: var(--bg);
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100dvh;
   background-color: var(--bg);
@@ -17,8 +19,157 @@ body {
   font-style: normal;
   line-height: 1.7;
   overflow-wrap: anywhere;
+  overflow-x: hidden;
+  transition: color 360ms var(--spring-smooth), background-color 480ms var(--spring-smooth);
 }
 
+/* ============================================================
+   Fixed Dual-Mood Atmospheric Scene Stage (CSS + inline SVG)
+   Light (16:30): Afternoon sunset classroom window, sunbeams,
+                  faint chalkboard, .dust-drift chalk motes
+   Dark  (00:13): Obsidian cram school corridor, .tube-breath
+                  fluorescent tube, distant red-ink door glow
+   ============================================================ */
+.scene-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-scene);
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 560ms var(--spring-smooth);
+}
+
+/* Light mood (16:30 Afternoon Sunset) */
+.scene-layer--light {
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 85% 65% at 88% 18%, rgba(255, 224, 158, 0.55) 0%, rgba(236, 192, 134, 0.16) 48%, transparent 76%),
+    linear-gradient(155deg, #4b556b 0%, #9b6b59 34%, #d98a54 68%, #ecc086 100%);
+}
+
+html[data-theme="dark"] .scene-layer--light {
+  opacity: 0;
+}
+
+/* Diagonal golden sunbeams slanting across the classroom */
+.scene-sunbeams {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      118deg,
+      transparent 16%,
+      rgba(255, 236, 194, 0.16) 24%,
+      rgba(255, 232, 184, 0.30) 31%,
+      transparent 40%,
+      transparent 52%,
+      rgba(255, 234, 186, 0.18) 59%,
+      rgba(255, 228, 170, 0.28) 66%,
+      transparent 76%
+    );
+  opacity: 0.9;
+}
+
+/* Dark mood (00:13 Midnight Cram School Corridor) */
+.scene-layer--dark {
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 46% 36% at 50% 48%, rgba(194, 65, 45, 0.24) 0%, rgba(194, 65, 45, 0.08) 44%, transparent 74%),
+    radial-gradient(ellipse 68% 30% at 50% 10%, rgba(196, 212, 232, 0.10) 0%, transparent 64%),
+    linear-gradient(180deg, #090a0d 0%, #0d0c10 56%, #050507 100%);
+}
+
+html[data-theme="dark"] .scene-layer--dark {
+  opacity: 1;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]) .scene-layer--light {
+    opacity: 0;
+  }
+  html:not([data-theme="light"]) .scene-layer--dark {
+    opacity: 1;
+  }
+}
+
+.scene-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Drifting chalk dust motes (Light theme) */
+.scene-dust-field {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.dust-drift {
+  position: absolute;
+  border-radius: var(--radius-pill);
+  background: var(--scene-dust);
+  box-shadow: 0 0 8px rgba(255, 240, 200, 0.6);
+  will-change: transform, opacity;
+  animation: dust-drift-float 22s ease-in-out infinite;
+}
+
+.dust-drift--1 { top: 18%; left: 62%; width: 5px; height: 5px; animation-duration: 19s; animation-delay: -2s; }
+.dust-drift--2 { top: 32%; left: 74%; width: 4px; height: 4px; animation-duration: 24s; animation-delay: -7s; }
+.dust-drift--3 { top: 46%; left: 48%; width: 6px; height: 6px; animation-duration: 21s; animation-delay: -11s; }
+.dust-drift--4 { top: 26%; left: 36%; width: 3px; height: 3px; animation-duration: 26s; animation-delay: -4s; }
+.dust-drift--5 { top: 58%; left: 68%; width: 4px; height: 4px; animation-duration: 20s; animation-delay: -14s; }
+.dust-drift--6 { top: 68%; left: 28%; width: 5px; height: 5px; animation-duration: 25s; animation-delay: -9s; }
+.dust-drift--7 { top: 40%; left: 84%; width: 3px; height: 3px; animation-duration: 18s; animation-delay: -6s; }
+
+@keyframes dust-drift-float {
+  0%   { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.25; }
+  35%  { transform: translate3d(-18px, -16px, 0) scale(1.1); opacity: 0.78; }
+  70%  { transform: translate3d(12px, -30px, 0) scale(0.95); opacity: 0.52; }
+  100% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0.25; }
+}
+
+/* Slow WCAG-safe overhead fluorescent tube breathing pulse (0.13 Hz << 3 Hz) */
+.tube-breath {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: tube-breath-pulse 7.5s ease-in-out infinite;
+}
+
+@keyframes tube-breath-pulse {
+  0%, 100% { opacity: 0.56; }
+  45%      { opacity: 0.92; }
+  55%      { opacity: 0.86; }
+}
+
+/* Calm Mode (安心模式) disables ambient motion & 3D tilt */
+html[data-calm-mode="true"] .tube-breath,
+html[data-calm-mode="true"] .dust-drift {
+  animation: none !important;
+}
+
+html[data-calm-mode="true"] .tube-breath {
+  opacity: 0.72;
+}
+
+html[data-calm-mode="true"] .dust-drift {
+  opacity: 0.35;
+}
+
+/* ============================================================
+   Typography & Base Elements
+   ============================================================ */
 h1, h2, h3, h4 {
   margin: 0 0 var(--space-2);
   font-weight: 700;
@@ -111,11 +262,17 @@ button, input, select, textarea {
   flex: 0 0 16px;
 }
 
+/* Reduced motion disables ambient animations, breathing, drifting, and 3D tilt */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .tube-breath,
+  .dust-drift {
+    animation: none !important;
   }
 }

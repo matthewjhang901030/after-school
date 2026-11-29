@@ -57,7 +57,7 @@
       );
     }
 
-    const toastEl = App.dom.el('div', { className: 'toast' }, children);
+    const toastEl = App.dom.el('div', { className: 'toast liquid-glass-thick' }, children);
     stack.appendChild(toastEl);
 
     if (duration > 0) {

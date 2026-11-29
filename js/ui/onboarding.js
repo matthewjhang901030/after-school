@@ -59,7 +59,7 @@
     const sampleCard = _pickSampleCard();
 
     const container = el('section', {
-      className: options.isModal ? '' : 'onboarding-card',
+      className: options.isModal ? '' : 'onboarding-card liquid-glass',
       'aria-label': _t('onboarding.title'),
       'data-onboarding': 'true',
     });

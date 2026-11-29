@@ -125,7 +125,7 @@
     const timingEl = el('span', { className: 'text-small', text: '' });
 
     const root = el('section', {
-      className: 'ai-panel',
+      className: 'ai-panel liquid-glass',
       'data-ai-panel': 'true',
       'aria-live': 'polite',
     }, [

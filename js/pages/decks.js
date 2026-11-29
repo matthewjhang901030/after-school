@@ -126,7 +126,7 @@
         const displayName = deck.builtin ? _t('decks.builtin_name') : deck.name;
 
         const row = el('li', {
-          className: 'deck-row',
+          className: 'deck-row liquid-glass',
           draggable: 'true',
           onDragstart: () => { _dragId = deck.id; },
           onDragover: (ev) => {

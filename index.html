@@ -17,6 +17,100 @@
   <link rel="stylesheet" href="./css/pages/review.css">
 </head>
 <body>
+  <!-- Fixed Dual-Mood Atmospheric Scene Stage (CSS + SVG only, zero image files) -->
+  <div class="scene-stage" id="scene-stage" aria-hidden="true">
+    <!-- 16:30 Afternoon Sunset Classroom -->
+    <div class="scene-layer scene-layer--light">
+      <div class="scene-sunbeams"></div>
+      <svg class="scene-svg scene-svg--light" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <linearGradient id="lg-sunbeam-ray" x1="0.85" y1="0" x2="0.2" y2="1">
+            <stop offset="0%" stop-color="#fff0cc" stop-opacity="0.34"/>
+            <stop offset="55%" stop-color="#f7c882" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#ecc086" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="lg-chalkboard-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#224433" stop-opacity="0.24"/>
+            <stop offset="100%" stop-color="#193326" stop-opacity="0.12"/>
+          </linearGradient>
+        </defs>
+        <!-- Faint classroom green chalkboard silhouette (left wall) -->
+        <rect x="64" y="132" width="520" height="296" rx="10" fill="url(#lg-chalkboard-grad)" stroke="#2e241d" stroke-opacity="0.16" stroke-width="5"/>
+        <line x1="56" y1="432" x2="592" y2="432" stroke="#4a3728" stroke-opacity="0.22" stroke-width="8" stroke-linecap="round"/>
+        <line x1="112" y1="210" x2="360" y2="210" stroke="#fff8ea" stroke-opacity="0.10" stroke-width="3" stroke-linecap="round"/>
+        <line x1="112" y1="252" x2="294" y2="252" stroke="#fff8ea" stroke-opacity="0.08" stroke-width="3" stroke-linecap="round"/>
+        <!-- Diagonal sunbeam polygons from upper-right classroom window -->
+        <polygon points="860,0 1120,0 640,900 320,900" fill="url(#lg-sunbeam-ray)"/>
+        <polygon points="1180,0 1440,0 1080,900 760,900" fill="url(#lg-sunbeam-ray)"/>
+        <!-- Taiwanese school classroom window muntins (right & upper edge) -->
+        <g stroke="#2d2420" stroke-opacity="0.26" fill="none">
+          <rect x="760" y="34" width="644" height="516" stroke-width="10"/>
+          <line x1="974" y1="34" x2="974" y2="550" stroke-width="8"/>
+          <line x1="1188" y1="34" x2="1188" y2="550" stroke-width="8"/>
+          <line x1="760" y1="206" x2="1404" y2="206" stroke-width="7"/>
+          <line x1="760" y1="378" x2="1404" y2="378" stroke-width="7"/>
+          <line x1="744" y1="554" x2="1420" y2="554" stroke-width="12"/>
+        </g>
+      </svg>
+      <div class="scene-dust-field">
+        <span class="dust-drift dust-drift--1"></span>
+        <span class="dust-drift dust-drift--2"></span>
+        <span class="dust-drift dust-drift--3"></span>
+        <span class="dust-drift dust-drift--4"></span>
+        <span class="dust-drift dust-drift--5"></span>
+        <span class="dust-drift dust-drift--6"></span>
+        <span class="dust-drift dust-drift--7"></span>
+      </div>
+    </div>
+
+    <!-- 00:13 Midnight Cram School Corridor -->
+    <div class="scene-layer scene-layer--dark">
+      <svg class="scene-svg scene-svg--dark" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <radialGradient id="lg-door-red-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c2412d" stop-opacity="0.52"/>
+            <stop offset="48%" stop-color="#c2412d" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#c2412d" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="lg-tube-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#dbe6f5" stop-opacity="0.30"/>
+            <stop offset="55%" stop-color="#9cb2cc" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#090a0d" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- Corridor perspective walls, ceiling & floor lines -->
+        <g stroke="#e6e8f0" stroke-opacity="0.08" stroke-width="1.5" fill="none">
+          <line x1="0" y1="0" x2="572" y2="278"/>
+          <line x1="1440" y1="0" x2="868" y2="278"/>
+          <line x1="0" y1="900" x2="572" y2="626"/>
+          <line x1="1440" y1="900" x2="868" y2="626"/>
+          <rect x="572" y="278" width="296" height="348"/>
+          <!-- Side wall doorway bays -->
+          <line x1="186" y1="90" x2="186" y2="810"/>
+          <line x1="364" y1="176" x2="364" y2="724"/>
+          <line x1="1076" y1="176" x2="1076" y2="724"/>
+          <line x1="1254" y1="90" x2="1254" y2="810"/>
+          <!-- Floor perspective ribs -->
+          <line x1="320" y1="900" x2="646" y2="626"/>
+          <line x1="720" y1="900" x2="720" y2="626"/>
+          <line x1="1120" y1="900" x2="794" y2="626"/>
+        </g>
+        <!-- Overhead fluorescent tube (slow WCAG-safe .tube-breath) -->
+        <g class="tube-breath">
+          <ellipse cx="720" cy="108" rx="340" ry="72" fill="url(#lg-tube-halo)"/>
+          <rect x="540" y="96" width="360" height="12" rx="6" fill="#232730" stroke="#7d8ba0" stroke-opacity="0.28"/>
+          <rect x="556" y="99" width="328" height="6" rx="3" fill="#e6eef9" fill-opacity="0.88"/>
+        </g>
+        <!-- Distant end-of-corridor door with faint red-ink glow #c2412d -->
+        <ellipse cx="720" cy="430" rx="220" ry="180" fill="url(#lg-door-red-glow)"/>
+        <rect x="652" y="330" width="136" height="296" rx="4" fill="#0d0b0f" stroke="#2c2529" stroke-width="3"/>
+        <rect x="676" y="358" width="88" height="118" rx="3" fill="#c2412d" fill-opacity="0.26" stroke="#c2412d" stroke-opacity="0.52" stroke-width="2"/>
+        <line x1="720" y1="358" x2="720" y2="476" stroke="#180d0e" stroke-width="3"/>
+        <line x1="676" y1="417" x2="764" y2="417" stroke="#180d0e" stroke-width="3"/>
+      </svg>
+    </div>
+  </div>
+
   <header class="sr-only" id="app-header">
     <a class="skip-link" href="#main-content" id="skip-link">跳至主內容</a>
   </header>
@@ -30,8 +124,8 @@
   <!-- App shell -->
   <div class="app-shell" id="app-shell">
 
-    <!-- Navigation (hidden during games) -->
-    <nav class="app-nav" id="app-nav" aria-label="主要導覽">
+    <!-- Navigation (floating bottom pill dock on mobile, glass rail on desktop; hidden during games) -->
+    <nav class="app-nav liquid-glass" id="app-nav" aria-label="主要導覽">
       <div class="nav-brand">
         <a class="nav-brand-name" id="nav-brand-name" href="#/">放學後</a>
       </div>
@@ -39,8 +133,8 @@
     </nav>
 
     <!-- Game HUD (shown instead of nav during games) -->
-    <div class="game-hud" id="game-hud" role="toolbar" aria-label="遊戲控制" aria-hidden="true">
-      <button class="game-hud-exit" id="game-hud-exit" type="button"></button>
+    <div class="game-hud liquid-glass-thick" id="game-hud" role="toolbar" aria-label="遊戲控制" aria-hidden="true">
+      <button class="game-hud-exit gel-interactive" id="game-hud-exit" type="button"></button>
       <div class="game-hud-score" id="game-hud-score" aria-live="polite"></div>
     </div>
 
@@ -79,6 +173,7 @@
   <script src="./js/bus.js"></script>
 
   <script src="./js/ui/icons.js"></script>
+  <script src="./js/ui/liquid-glass.js"></script>
   <script src="./js/ui/toast.js"></script>
   <script src="./js/ui/modal.js"></script>
   <script src="./js/ui/stamp.js"></script>

@@ -69,15 +69,19 @@
 }
 
 .card-tile {
-  background: var(--surface);
+  position: relative;
+  background: var(--lg-tint);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   min-width: 0;
+  isolation: isolate;
 }
 
 .card-tile-head {
@@ -200,14 +204,18 @@
 }
 
 .detail-panel {
-  background: var(--surface);
+  position: relative;
+  background: var(--lg-tint);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
+  isolation: isolate;
 }
 
 .detail-meta-grid {
@@ -220,7 +228,7 @@
   padding: var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: var(--bg);
+  background: var(--lg-tint-elevated);
 }
 
 .detail-meta-label {
@@ -252,20 +260,24 @@
 }
 
 .deck-row {
-  background: var(--surface);
+  position: relative;
+  background: var(--lg-tint);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--space-4);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-4);
+  isolation: isolate;
 }
 
 .deck-row.is-drag-over {
   border-color: var(--ink);
-  background: var(--bg);
+  background: var(--lg-tint-elevated);
 }
 
 .deck-ring-dot {

@@ -19,11 +19,14 @@
 
 /* ── Wall Start Screen ─────────────────────────────────────── */
 .wall-start-hero {
-  background: var(--surface);
+  position: relative;
+  background: var(--lg-tint);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -44,7 +47,7 @@
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--line-strong);
-  background: var(--bg);
+  background: var(--lg-tint-pill);
   color: var(--ink);
 }
 
@@ -57,7 +60,7 @@
   padding: var(--space-4);
   border-radius: var(--radius-md);
   border: 1.5px solid var(--ink);
-  background: var(--bg);
+  background: var(--lg-tint-elevated);
 }
 
 .wall-daily-title {
@@ -99,16 +102,19 @@
   padding: var(--space-4);
   border-radius: var(--radius-md);
   border: 1px solid var(--line-strong);
-  background: var(--surface);
+  background: var(--lg-tint);
   color: var(--ink);
   text-align: left;
   cursor: pointer;
   min-height: 76px;
+  box-shadow: var(--shadow-1);
+  transition: transform 280ms var(--spring-gel), border-color var(--dur-fast) var(--spring-smooth), background-color var(--dur-fast) var(--spring-smooth);
 }
 
 .wall-pick-btn:hover {
-  background: var(--bg);
+  background: var(--lg-tint-elevated);
   border-color: var(--ink);
+  transform: translateY(-1px);
 }
 
 .wall-pick-head {
@@ -148,9 +154,12 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  background: var(--surface);
+  background: var(--lg-tint);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
 }
 
 .wall-mistakes {
@@ -287,9 +296,9 @@
   padding: var(--space-2) 6px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--line-strong);
-  background: var(--surface);
+  background: var(--lg-tint-elevated);
   color: var(--ink);
-  font-family: var(--font-ui);
+  font-family: var(--font-sans);
   font-weight: 700;
   font-size: 15px;
   line-height: 1.25;
@@ -297,7 +306,7 @@
   box-shadow: var(--shadow-1);
   overflow-wrap: anywhere;
   word-break: break-word;
-  transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease;
+  transition: background-color 120ms ease, border-color 120ms ease, transform 240ms var(--spring-gel);
 }
 
 .wall-tile--long {
@@ -352,10 +361,13 @@
 
 /* ── Pause Overlay ─────────────────────────────────────────── */
 .wall-pause-box {
-  background: var(--surface);
+  background: var(--lg-tint-elevated);
   border: 1.5px solid var(--ink);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -367,11 +379,13 @@
 .wall-end-card {
   max-width: 680px;
   margin: 0 auto;
-  background: var(--surface);
+  background: var(--lg-tint);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   display: flex;
   flex-direction: column;
   gap: var(--space-5);

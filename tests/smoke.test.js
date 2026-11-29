@@ -2604,4 +2604,246 @@
       }
     });
   });
+
+  // ═══════════════════════════════════════════════════════════════
+  // M1 v2 · WWDC25 Liquid Glass Design System & WCAG 4.5:1 Contrast
+  // ═══════════════════════════════════════════════════════════════
+  suite('M1 v2 · WWDC25 Liquid Glass & WCAG 4.5:1 Contrast', ({ test, assert }) => {
+    function parseColor(str) {
+      const s = String(str || '').trim();
+      const hex = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+      if (hex) {
+        let h = hex[1];
+        if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+        return {
+          r: parseInt(h.slice(0, 2), 16),
+          g: parseInt(h.slice(2, 4), 16),
+          b: parseInt(h.slice(4, 6), 16),
+          a: 1,
+        };
+      }
+      const m = s.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)$/i);
+      if (m) {
+        return {
+          r: Number(m[1]),
+          g: Number(m[2]),
+          b: Number(m[3]),
+          a: m[4] !== undefined ? Number(m[4]) : 1,
+        };
+      }
+      return null;
+    }
+
+    function composite(fg, bg) {
+      const a = fg.a;
+      return {
+        r: fg.r * a + bg.r * (1 - a),
+        g: fg.g * a + bg.g * (1 - a),
+        b: fg.b * a + bg.b * (1 - a),
+        a: 1,
+      };
+    }
+
+    function relLum(c) {
+      const f = (v) => {
+        const s = v / 255;
+        return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      };
+      return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+    }
+
+    function contrast(c1, c2) {
+      const l1 = relLum(c1);
+      const l2 = relLum(c2);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    test('WCAG 4.5:1 contrast passes for every text/glass token pair in both light (16:30) and dark (00:13) themes', () => {
+      const root = document.documentElement;
+      const origTheme = root.getAttribute('data-theme');
+      const themes = [
+        {
+          name: 'light',
+          backdrops: ['#4b556b', '#9b6b59', '#d98a54', '#ecc086'].map(parseColor),
+        },
+        {
+          name: 'dark',
+          backdrops: [
+            parseColor('#090a0d'),
+            parseColor('#0d0c10'),
+            parseColor('#050507'),
+            composite({ r: 194, g: 65, b: 45, a: 0.28 }, parseColor('#0d0c10')),
+          ],
+        },
+      ];
+      const textTokens = ['--ink', '--muted', '--correct', '--wrong'];
+      const glassTokens = ['--lg-tint', '--lg-tint-elevated', '--lg-tint-pill', '--surface', '--bg'];
+      const semanticPairs = [
+        ['--on-ink', '--ink'],
+        ['--on-wrong', '--wrong'],
+        ['--on-highlight', '--highlight'],
+        ['--on-tab', '--tab-vocab'],
+        ['--on-tab', '--tab-grammar'],
+        ['--on-tab', '--tab-dialogue'],
+      ];
+
+      try {
+        for (const theme of themes) {
+          root.setAttribute('data-theme', theme.name);
+          const cs = getComputedStyle(root);
+
+          // Text tokens over every glass/surface token across every backdrop stop
+          for (const fgTok of textTokens) {
+            const fg = parseColor(cs.getPropertyValue(fgTok));
+            assert.ok(fg, `[${theme.name}] Missing or invalid color token ${fgTok}`);
+            for (const bgTok of glassTokens) {
+              const bgRaw = parseColor(cs.getPropertyValue(bgTok));
+              assert.ok(bgRaw, `[${theme.name}] Missing or invalid surface token ${bgTok}`);
+              const stops = bgRaw.a < 1 ? theme.backdrops : [null];
+              for (let i = 0; i < stops.length; i++) {
+                const bg = stops[i] ? composite(bgRaw, stops[i]) : bgRaw;
+                const ratio = contrast(fg, bg);
+                assert.ok(
+                  ratio >= 4.5,
+                  `[${theme.name}] ${fgTok} on ${bgTok} (backdrop #${i}) contrast ${ratio.toFixed(2)}:1 < 4.5:1`
+                );
+              }
+            }
+          }
+
+          // Semantic foreground/background pairs
+          for (const [fgTok, bgTok] of semanticPairs) {
+            const fg = parseColor(cs.getPropertyValue(fgTok));
+            const bg = parseColor(cs.getPropertyValue(bgTok));
+            assert.ok(fg && bg, `[${theme.name}] Missing semantic pair ${fgTok} / ${bgTok}`);
+            const ratio = contrast(fg, bg);
+            assert.ok(
+              ratio >= 4.5,
+              `[${theme.name}] ${fgTok} on ${bgTok} contrast ${ratio.toFixed(2)}:1 < 4.5:1`
+            );
+          }
+        }
+      } finally {
+        if (origTheme) root.setAttribute('data-theme', origTheme);
+        else root.removeAttribute('data-theme');
+      }
+    });
+
+    test('required WWDC25 Liquid Glass CSS tokens, Settings blur slider (2–20px), and Calm Mode sync work', () => {
+      const root = document.documentElement;
+      const origTheme = root.getAttribute('data-theme');
+      const settings = window.App.store.settings;
+      const origBlur = settings.get('glassBlur');
+      const origSafe = settings.get('safeMode');
+      const mountRoot = document.getElementById('test-router-root');
+
+      try {
+        root.setAttribute('data-theme', 'light');
+        root.style.removeProperty('--lg-blur');
+        const cs = getComputedStyle(root);
+        const required = [
+          '--lg-tint', '--lg-tint-elevated', '--lg-tint-pill', '--lg-blur',
+          '--lg-rim-top', '--lg-rim-bottom', '--lg-rim-left', '--lg-rim-right',
+          '--lg-shadow', '--lg-shadow-scrolled', '--spring-gel', '--spring-smooth',
+          '--tab-vocab', '--tab-grammar', '--tab-dialogue', '--correct', '--wrong',
+        ];
+        for (const tok of required) {
+          assert.ok(cs.getPropertyValue(tok).trim().length > 0, `Token ${tok} must be defined`);
+        }
+        assert.equal(cs.getPropertyValue('--lg-blur').trim(), '7px', 'Default --lg-blur must be 7px');
+
+        // Settings blur slider binds live to --lg-blur and clamps 2–20px
+        window.App.pages.settings.mount(mountRoot);
+        const slider = mountRoot.querySelector('#settings-glass-blur');
+        assert.ok(slider, 'Settings page renders blur slider');
+        assert.equal(slider.getAttribute('min'), '2');
+        assert.equal(slider.getAttribute('max'), '20');
+        slider.value = '14';
+        slider.dispatchEvent(new Event('input', { bubbles: true }));
+        assert.equal(root.style.getPropertyValue('--lg-blur'), '14px');
+        assert.equal(settings.get('glassBlur'), 14);
+        assert.equal(window.App.glass.applyBlur(99), 20);
+        assert.equal(window.App.glass.applyBlur(0), 2);
+
+        // Calm mode toggle sets html[data-calm-mode="true"]
+        const calmToggle = mountRoot.querySelector('#settings-safe-mode');
+        assert.ok(calmToggle, 'Settings page renders Calm Mode switch');
+        calmToggle.checked = true;
+        calmToggle.dispatchEvent(new Event('change', { bubbles: true }));
+        assert.equal(root.getAttribute('data-calm-mode'), 'true');
+        assert.equal(window.App.glass.isMotionReduced(), true);
+      } finally {
+        window.App.pages.settings.unmount();
+        settings.update({ glassBlur: origBlur, safeMode: origSafe });
+        window.App.glass.applyBlur(origBlur);
+        window.App.glass.applyCalmMode(Boolean(origSafe));
+        if (origTheme) root.setAttribute('data-theme', origTheme);
+      }
+    });
+
+    test('#/games/class13 auto-switches to dark theme on mount() and restores previous theme on unmount()', () => {
+      const root = document.documentElement;
+      const origTheme = root.getAttribute('data-theme');
+      const mountRoot = document.getElementById('test-router-root');
+      const game = window.App.games.class13;
+
+      try {
+        root.setAttribute('data-theme', 'light');
+        game.mount(mountRoot);
+        assert.equal(root.getAttribute('data-theme'), 'dark', 'Class 13 must auto-switch to dark on mount()');
+        game.unmount();
+        assert.equal(root.getAttribute('data-theme'), 'light', 'Class 13 must restore previous light theme on unmount()');
+      } finally {
+        game.unmount();
+        if (origTheme) root.setAttribute('data-theme', origTheme);
+        else root.removeAttribute('data-theme');
+      }
+    });
+
+    test('#/styleguide renders every Liquid Glass component in both themes and zh-TW/en i18n parity holds', () => {
+      const root = document.documentElement;
+      const origTheme = root.getAttribute('data-theme');
+      const mountRoot = document.getElementById('test-router-root');
+      const sg = window.App.pages.styleguide;
+
+      try {
+        root.setAttribute('data-theme', 'light');
+        sg.mount(mountRoot);
+        assert.ok(mountRoot.querySelector('.liquid-glass'), 'Styleguide shows .liquid-glass');
+        assert.ok(mountRoot.querySelector('.liquid-glass-thick'), 'Styleguide shows .liquid-glass-thick');
+        assert.ok(mountRoot.querySelector('.gel-interactive'), 'Styleguide shows .gel-interactive');
+        assert.ok(mountRoot.querySelector('.liquid-dock'), 'Styleguide shows floating pill dock');
+        assert.ok(mountRoot.querySelector('.liquid-lens-pill'), 'Styleguide shows .liquid-lens-pill');
+        assert.ok(mountRoot.querySelector('.morph-popover'), 'Styleguide shows .morph-popover');
+        assert.ok(mountRoot.querySelector('.ring-hole'), 'Styleguide shows flashcard .ring-hole');
+
+        // Toggle popover open and close
+        const popTrigger = mountRoot.querySelector('[data-sg-popover-trigger="true"]');
+        const popPanel = mountRoot.querySelector('[data-sg-popover="true"]');
+        popTrigger.click();
+        assert.equal(popPanel.classList.contains('is-open'), true, 'Morph popover opens on click');
+        popTrigger.click();
+        assert.equal(popPanel.classList.contains('is-open'), false, 'Morph popover closes on second click');
+
+        // Toggle light -> dark theme right on styleguide
+        const toggleBtn = mountRoot.querySelector('[data-sg-theme-toggle="true"]');
+        toggleBtn.click();
+        assert.equal(root.getAttribute('data-theme'), 'dark', 'Styleguide switches to 00:13 dark theme');
+        sg.unmount();
+
+        // i18n parity between zh-TW and en
+        const zhKeys = Object.keys(window.App._i18n['zh-TW']).sort();
+        const enKeys = Object.keys(window.App._i18n.en).sort();
+        assert.deepEqual(zhKeys, enKeys, 'zh-TW and en i18n dictionaries must have identical keys');
+        for (const k of zhKeys) {
+          assert.ok(!/[!！]/.test(window.App._i18n['zh-TW'][k]), `No exclamation mark in zh-TW key ${k}`);
+          assert.ok(!/[!！]/.test(window.App._i18n.en[k]), `No exclamation mark in en key ${k}`);
+        }
+      } finally {
+        sg.unmount();
+        if (origTheme) root.setAttribute('data-theme', origTheme);
+        else root.removeAttribute('data-theme');
+      }
+    });
+  });
 })();

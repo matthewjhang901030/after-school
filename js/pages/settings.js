@@ -1,7 +1,6 @@
 /**
- * Settings page stub (M2). Full implementation in M11.
- * Provides live language, theme, and periods-per-day controls plus quick links
- * to decks, statistics, stamp book, AI diagnostics, and dev styleguide.
+ * Settings page — live language, dual-mood theme, Liquid Glass blur slider (2–20px),
+ * Calm Mode (安心模式), daily study targets, speech, and AI controls.
  * @namespace App.pages.settings
  */
 (function () {
@@ -21,13 +20,13 @@
     const currentLang = App.i18n ? App.i18n.lang() : 'zh-TW';
     const langZH = el('button', {
       type: 'button',
-      className: 'btn ' + (currentLang === 'zh-TW' ? 'btn-primary' : 'btn-secondary'),
+      className: 'btn gel-interactive ' + (currentLang === 'zh-TW' ? 'btn-primary' : 'btn-secondary'),
       onClick: function () { if (App.i18n) App.i18n.setLang('zh-TW'); },
     }, [el('span', { className: 'btn-label', text: '繁體中文' })]);
 
     const langEN = el('button', {
       type: 'button',
-      className: 'btn ' + (currentLang === 'en' ? 'btn-primary' : 'btn-secondary'),
+      className: 'btn gel-interactive ' + (currentLang === 'en' ? 'btn-primary' : 'btn-secondary'),
       onClick: function () { if (App.i18n) App.i18n.setLang('en'); },
     }, [el('span', { className: 'btn-label', text: 'English' })]);
 
@@ -36,7 +35,7 @@
     function themeBtn(value, label) {
       return el('button', {
         type: 'button',
-        className: 'btn ' + (currentTheme === value ? 'btn-primary' : 'btn-secondary'),
+        className: 'btn gel-interactive ' + (currentTheme === value ? 'btn-primary' : 'btn-secondary'),
         onClick: function () {
           if (settings) settings.update({ theme: value });
           mount(root);
@@ -44,12 +43,57 @@
       }, [el('span', { className: 'btn-label', text: label })]);
     }
 
+    // ── Liquid Glass blur slider (2–20 px bound to --lg-blur) ──
+    const currentBlur = settings ? Number(settings.get('glassBlur')) || 7 : 7;
+    const blurValueBadge = el('span', {
+      className: 'lg-slider-val',
+      'data-blur-value': 'true',
+      text: currentBlur + 'px',
+    });
+    const blurSlider = el('input', {
+      type: 'range',
+      id: 'settings-glass-blur',
+      className: 'lg-range',
+      min: '2',
+      max: '20',
+      step: '1',
+      value: String(currentBlur),
+      'aria-label': t('settings.glass_blur'),
+      onInput: function (ev) {
+        const px = App.glass ? App.glass.applyBlur(ev.target.value) : Math.max(2, Math.min(20, Number(ev.target.value) || 7));
+        blurValueBadge.textContent = px + 'px';
+        if (settings) settings.update({ glassBlur: px });
+      },
+    });
+    blurSlider.value = String(currentBlur);
+
+    // ── Calm Mode (安心模式) global switch ─────────────────────
+    const currentSafeMode = Boolean(settings && settings.get('safeMode'));
+    const safeSwitchInput = el('input', {
+      type: 'checkbox',
+      id: 'settings-safe-mode',
+      className: 'switch-input',
+      checked: currentSafeMode,
+      onChange: function (ev) {
+        const nextVal = Boolean(ev.target.checked);
+        if (settings) settings.update({ safeMode: nextVal });
+        if (App.glass) App.glass.applyCalmMode(nextVal);
+      },
+    });
+    safeSwitchInput.checked = currentSafeMode;
+
+    const safeModeRow = el('label', { className: 'switch-row', for: 'settings-safe-mode' }, [
+      safeSwitchInput,
+      el('span', { className: 'switch-track' }, [el('span', { className: 'switch-thumb' })]),
+      el('span', { text: t('settings.safe_mode.desc') }),
+    ]);
+
     // ── Daily new words (5–30, Section 3.2) ────────────────────
     const currentDailyNew = settings ? Number(settings.get('dailyNewWords')) || 10 : 10;
     const dailyNewRow = [5, 10, 15, 20, 30].map(function (n) {
       return el('button', {
         type: 'button',
-        className: 'btn ' + (currentDailyNew === n ? 'btn-primary' : 'btn-secondary'),
+        className: 'btn gel-interactive ' + (currentDailyNew === n ? 'btn-primary' : 'btn-secondary'),
         onClick: function () {
           if (settings) settings.update({ dailyNewWords: n });
           mount(root);
@@ -61,7 +105,7 @@
     const currentAutoPlay = Boolean(settings && settings.get('autoPlayPronunciation'));
     const autoPlayBtn = el('button', {
       type: 'button',
-      className: 'btn ' + (currentAutoPlay ? 'btn-primary' : 'btn-secondary'),
+      className: 'btn gel-interactive ' + (currentAutoPlay ? 'btn-primary' : 'btn-secondary'),
       'aria-pressed': String(currentAutoPlay),
       onClick: function () {
         if (settings) settings.update({ autoPlayPronunciation: !currentAutoPlay });
@@ -74,7 +118,7 @@
     const rateRow = [0.8, 1.0, 1.2].map(function (r) {
       return el('button', {
         type: 'button',
-        className: 'btn ' + (Math.abs(currentRate - r) < 0.05 ? 'btn-primary' : 'btn-secondary'),
+        className: 'btn gel-interactive ' + (Math.abs(currentRate - r) < 0.05 ? 'btn-primary' : 'btn-secondary'),
         onClick: function () {
           if (settings) settings.update({ speechRate: r });
           mount(root);
@@ -93,7 +137,7 @@
     const aiRow = aiOptions.map(function (opt) {
       return el('button', {
         type: 'button',
-        className: 'btn ' + (currentAi === opt.value ? 'btn-primary' : 'btn-secondary'),
+        className: 'btn gel-interactive ' + (currentAi === opt.value ? 'btn-primary' : 'btn-secondary'),
         'data-ai-engine': opt.value,
         onClick: function () {
           if (settings) settings.update({ aiEngine: opt.value });
@@ -112,7 +156,7 @@
     const qwenModelRow = qwenModelOptions.map(function (opt) {
       return el('button', {
         type: 'button',
-        className: 'btn ' + (currentQwenModel === opt.value ? 'btn-primary' : 'btn-secondary'),
+        className: 'btn gel-interactive ' + (currentQwenModel === opt.value ? 'btn-primary' : 'btn-secondary'),
         'data-qwen-model': opt.value,
         onClick: function () {
           if (settings) settings.update({ qwenModel: opt.value });
@@ -128,7 +172,7 @@
     const periodsRow = [2, 3, 4].map(function (n) {
       return el('button', {
         type: 'button',
-        className: 'btn ' + (currentPeriods === n ? 'btn-primary' : 'btn-secondary'),
+        className: 'btn gel-interactive ' + (currentPeriods === n ? 'btn-primary' : 'btn-secondary'),
         onClick: function () {
           if (settings) settings.update({ periodsPerDay: n });
           mount(root);
@@ -136,19 +180,24 @@
       }, [el('span', { className: 'btn-label', text: String(n) })]);
     });
 
+    function sectionCard(titleText, children) {
+      return el('section', { className: 'surface-card liquid-glass', style: 'margin-bottom: var(--space-4);' }, [
+        el('h2', { className: 'text-muted text-small', style: 'margin-bottom: var(--space-3);', text: titleText }),
+        ...children,
+      ]);
+    }
+
     root.replaceChildren(
       el('main', { className: 'page-container', role: 'main', id: 'main-content' }, [
         el('div', { className: 'page-header' }, [
           el('h1', { className: 'page-title', text: t('settings.title') }),
         ]),
 
-        el('section', { style: 'margin-bottom: var(--space-6);' }, [
-          el('h2', { className: 'text-muted text-small', style: 'margin-bottom: var(--space-3);', text: t('settings.language') }),
+        sectionCard(t('settings.language'), [
           el('div', { style: 'display: flex; flex-wrap: wrap; gap: var(--space-2);' }, [langZH, langEN]),
         ]),
 
-        el('section', { style: 'margin-bottom: var(--space-6);' }, [
-          el('h2', { className: 'text-muted text-small', style: 'margin-bottom: var(--space-3);', text: t('settings.theme') }),
+        sectionCard(t('settings.theme'), [
           el('div', { style: 'display: flex; flex-wrap: wrap; gap: var(--space-2);' }, [
             themeBtn('auto', t('settings.theme.auto')),
             themeBtn('light', t('settings.theme.light')),
@@ -156,55 +205,56 @@
           ]),
         ]),
 
-        el('section', { style: 'margin-bottom: var(--space-6);' }, [
-          el('h2', { className: 'text-muted text-small', style: 'margin-bottom: var(--space-3);', text: t('settings.daily_new') }),
+        sectionCard(t('settings.glass_blur'), [
+          el('p', { className: 'text-muted text-small', style: 'margin-bottom: var(--space-2);', text: t('settings.glass_blur.desc') }),
+          el('div', { className: 'lg-slider-wrap' }, [blurSlider, blurValueBadge]),
+        ]),
+
+        sectionCard(t('settings.safe_mode'), [safeModeRow]),
+
+        sectionCard(t('settings.daily_new'), [
           el('div', { style: 'display: flex; flex-wrap: wrap; gap: var(--space-2);' }, dailyNewRow),
         ]),
 
-        el('section', { style: 'margin-bottom: var(--space-6);' }, [
-          el('h2', { className: 'text-muted text-small', style: 'margin-bottom: var(--space-3);', text: t('settings.periods') }),
+        sectionCard(t('settings.periods'), [
           el('div', { style: 'display: flex; flex-wrap: wrap; gap: var(--space-2);' }, periodsRow),
         ]),
 
-        el('section', { style: 'margin-bottom: var(--space-6);' }, [
-          el('h2', { className: 'text-muted text-small', style: 'margin-bottom: var(--space-3);', text: t('settings.auto_play') }),
+        sectionCard(t('settings.auto_play'), [
           el('div', { style: 'display: flex; flex-wrap: wrap; gap: var(--space-2);' }, [autoPlayBtn]),
         ]),
 
-        el('section', { style: 'margin-bottom: var(--space-6);' }, [
-          el('h2', { className: 'text-muted text-small', style: 'margin-bottom: var(--space-3);', text: t('settings.speech_rate') }),
+        sectionCard(t('settings.speech_rate'), [
           el('div', { style: 'display: flex; flex-wrap: wrap; gap: var(--space-2);' }, rateRow),
         ]),
 
-        el('section', { style: 'margin-bottom: var(--space-6);' }, [
-          el('h2', { className: 'text-muted text-small', style: 'margin-bottom: var(--space-3);', text: t('settings.ai_engine') }),
+        sectionCard(t('settings.ai_engine'), [
           el('div', { style: 'display: flex; flex-wrap: wrap; gap: var(--space-2);' }, aiRow),
         ]),
 
-        el('section', { style: 'margin-bottom: var(--space-6);' }, [
-          el('h2', { className: 'text-muted text-small', style: 'margin-bottom: var(--space-3);', text: t('settings.qwen_model') }),
+        sectionCard(t('settings.qwen_model'), [
           el('div', { style: 'display: flex; flex-wrap: wrap; gap: var(--space-2);' }, qwenModelRow),
         ]),
 
-        el('section', { style: 'display: flex; flex-wrap: wrap; gap: var(--space-2);' }, [
+        el('section', { className: 'surface-card liquid-glass', style: 'display: flex; flex-wrap: wrap; gap: var(--space-2);' }, [
           App.onboarding ? el('button', {
             type: 'button',
-            className: 'btn btn-secondary',
+            className: 'btn btn-secondary gel-interactive',
             onClick: function () { App.onboarding.open(); },
           }, [el('span', { className: 'btn-label', text: t('settings.replay_onboarding') })]) : null,
-          el('a', { className: 'btn btn-secondary', href: '#/decks' }, [
+          el('a', { className: 'btn btn-secondary gel-interactive', href: '#/decks' }, [
             el('span', { className: 'btn-label', text: t('nav.decks') }),
           ]),
-          el('a', { className: 'btn btn-secondary', href: '#/stats' }, [
+          el('a', { className: 'btn btn-secondary gel-interactive', href: '#/stats' }, [
             el('span', { className: 'btn-label', text: t('nav.stats') }),
           ]),
-          el('a', { className: 'btn btn-secondary', href: '#/stamps' }, [
+          el('a', { className: 'btn btn-secondary gel-interactive', href: '#/stamps' }, [
             el('span', { className: 'btn-label', text: t('nav.stamps') }),
           ]),
-          el('a', { className: 'btn btn-secondary', href: '#/settings/ai' }, [
+          el('a', { className: 'btn btn-secondary gel-interactive', href: '#/settings/ai' }, [
             el('span', { className: 'btn-label', text: t('settings.ai_diag') }),
           ]),
-          el('a', { className: 'btn btn-ghost', href: '#/styleguide' }, [
+          el('a', { className: 'btn btn-ghost gel-interactive', href: '#/styleguide' }, [
             el('span', { className: 'btn-label', text: 'Styleguide' }),
           ]),
         ]),

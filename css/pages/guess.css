@@ -4,11 +4,13 @@
    ============================================================ */
 
 .guess-start-hero {
-  background: var(--surface);
+  background: var(--lg-tint);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -106,11 +108,13 @@
 }
 
 .guess-target-card {
-  background: var(--surface);
-  border: 1.5px solid var(--ink);
+  background: var(--lg-tint-elevated);
+  border: 1.5px solid var(--line-strong);
   border-radius: var(--radius-lg);
   padding: var(--space-5, 20px);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   margin-bottom: var(--space-4);
   display: flex;
   flex-direction: column;
@@ -210,13 +214,13 @@
   border-radius: var(--radius-md);
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--lg-tint);
   overflow-wrap: anywhere;
 }
 
 .guess-bubble--user {
   border-color: var(--line-strong);
-  background: var(--bg);
+  background: var(--lg-tint-elevated);
 }
 
 .guess-bubble-label {
@@ -280,10 +284,13 @@
 
 .guess-input-card,
 .guess-outcome-card {
-  background: var(--surface);
+  background: var(--lg-tint);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
   padding: var(--space-4);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
 }
 
 .guess-outcome-card.is-won {
@@ -353,10 +360,13 @@
 }
 
 .guess-end-hero {
-  background: var(--surface);
+  background: var(--lg-tint);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   text-align: center;
   margin-bottom: var(--space-4);
 }
@@ -379,7 +389,7 @@
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--lg-tint);
 }
 
 .guess-vocab-review {
@@ -406,7 +416,7 @@
   padding: var(--space-3);
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--lg-tint);
 }
 
 .guess-end-actions {

@@ -22,7 +22,7 @@
     App.i18n.init(storedLang);
   }
 
-  // ─── 3. Theme helper ──────────────────────────────────────────────────────
+  // ─── 3. Theme, Liquid Glass blur & Calm Mode helpers ──────────────────────
   function applyTheme(themeVal) {
     const theme = themeVal || (settings ? settings.get('theme') : 'auto');
     const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -30,7 +30,15 @@
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   }
 
+  App.applyTheme = applyTheme;
   applyTheme();
+
+  if (App.glass) {
+    App.glass.applyBlur(settings ? settings.get('glassBlur') : 7);
+    App.glass.applyCalmMode(Boolean(settings && settings.get('safeMode')));
+    App.glass.init();
+  }
+
   if (window.matchMedia) {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () {
       const t = settings ? settings.get('theme') : 'auto';
@@ -62,10 +70,15 @@
     const navList = document.getElementById('nav-items');
     if (navList) {
       clear(navList);
+      navList.appendChild(el('span', {
+        className: 'liquid-lens-pill',
+        id: 'nav-lens-pill',
+        'aria-hidden': 'true',
+      }));
       NAV_ITEMS.forEach(function (item) {
         const iconEl = App.icons ? App.icons.svg(item.icon, 'icon nav-icon') : el('span', {});
         const link = el('a', {
-          className: 'nav-link',
+          className: 'nav-link gel-interactive',
           href: item.href,
           'data-nav-link': item.href,
           'aria-label': t(item.labelKey),
@@ -78,6 +91,9 @@
           className: item.desktopOnly ? 'nav-item nav-item--desktop' : 'nav-item',
         }, [link]));
       });
+      if (App.glass && App.glass.syncNavLens) {
+        requestAnimationFrame(App.glass.syncNavLens);
+      }
     }
 
     const exitBtn = document.getElementById('game-hud-exit');
@@ -128,6 +144,12 @@
       }
       if (changed.theme) {
         applyTheme(changed.theme);
+      }
+      if (Object.prototype.hasOwnProperty.call(changed, 'glassBlur') && App.glass) {
+        App.glass.applyBlur(changed.glassBlur);
+      }
+      if (Object.prototype.hasOwnProperty.call(changed, 'safeMode') && App.glass) {
+        App.glass.applyCalmMode(Boolean(changed.safeMode));
       }
       if ((changed.aiEngine || changed.qwenModel) && App.ai) {
         if (changed.qwenModel && App.ai.qwen && typeof App.ai.qwen.destroy === 'function') {

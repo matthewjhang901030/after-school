@@ -219,3 +219,24 @@ Every choice not fully specified by `docs/spec/part01.md`–`part11.md`, or reso
     - Upgraded the `requestAnimationFrame` loop to a **50 ms fixed-timestep accumulator** (`dt` clamped `<= 250 ms`) with pure-logic separation (`questions.js` + `supplies.js` have zero DOM calls; `atmosphere.js` synthesizes footsteps/heartbeat procedurally via Web Audio API with zero external sound files).
     - Implemented all Section 4.3.3–4.3.7 special mechanics: **Supply crates** (`bell` 5 s freeze, `slow` 8 s `-50%` speed, `fluid` `+3 m` push, `flashlight` 2-letter reveal; keys `1`/`2`/`3`, cap `2` or `3` via rule), **Key Rot** (3 s lock, hard cap 3 with oldest-first heal so the game never locks up, reset between periods), **Shuffled keyboard** from Period 3, **PA announcements**, **Audio-only rounds** (Period 3+ / `cr-audio`, with replay + Chinese hint fallback), and **8 扭蛋機 class-rule cards** in `data/class-rules.js`.
     - **安心模式 (`safeMode`) & Accessibility:** disables footsteps, heartbeat, flicker, shake, blackout, key rot, and scrambled keyboard; slows creature speed (`×0.70`) and extends question timeout to `12 s` with high-contrast readable styling; 100% keyboard-playable (`Escape` pause, `1/2/3` supplies, `Enter` advance); subtle fluorescent flicker runs at `0.42 Hz` (strictly `< 3 flashes/sec`) and disables under `prefers-reduced-motion`.
+
+---
+
+## M1 v2 — WWDC25 Liquid Glass Dual-Mood Design System
+
+35. **Replacing the v1.0 "no CSS gradients" rule with WWDC25 Liquid Glass optical rules (`v2-spec.md` Part 1)**
+    - Per `docs/spec/v2-spec.md` Part 1 and `docs/spec/v2-addendum.md`, the v1.0 Section 2.2 ban on CSS gradients is **retired and replaced** by the WWDC25 Liquid Glass design language.
+    - **Dual-mood CSS/SVG scene backdrop (`.scene-stage`, zero external image files):**
+      - `:root` (`16:30 Afternoon Sunset`, light): warm amber sunset sky gradient (`#4b556b → #9b6b59 → #d98a54 → #ecc086`), diagonal golden sunbeams, Taiwanese classroom window muntin silhouettes, faint green chalkboard, and gently drifting `.dust-drift` chalk dust motes.
+      - `html[data-theme="dark"]` (`00:13 Midnight — The 13th Period`, dark): deep obsidian corridor (`#090a0d → #0d0c10 → #050507`), perspective lines, slow WCAG-safe `.tube-breath` overhead fluorescent tube (`0.13 Hz`, strictly `< 3 flashes/sec`), and distant door window with faint `#c2412d` red-ink glow.
+      - Switching `data-theme="light|dark"` smoothly cross-fades the two fixed backdrop layers.
+    - **WCAG 4.5:1 contrast calibration over translucent glass:**
+      - In dark mode (`00:13`), `--lg-tint` uses the exact spec value `rgba(12, 12, 15, 0.38)` (`>= 6.68:1` even over the red-ink door glow).
+      - In light mode (`16:30`), compositing raw `0.18` tint over the darkest twilight stop `#4b556b` drops below `4.5:1`. Following `v2-spec.md` Section 2.2 ("All text over Liquid Glass must meet WCAG 4.5:1 contrast. Increase `--lg-tint` opacity slightly on dense text containers or modals if needed"), text-bearing glass surfaces use `--lg-tint: rgba(255, 249, 240, 0.72)`, `--lg-tint-pill: rgba(255, 249, 240, 0.78)`, and `--lg-tint-elevated: rgba(255, 251, 244, 0.84)` (keeping `--lg-tint-clear: rgba(255, 248, 238, 0.24)` for decorative highlights), which preserves crisp sunset refraction under `blur(7px) saturate(175%)` while guaranteeing **WCAG `>= 4.5:1`** for every text/glass token pair across every backdrop stop (verified by automated contrast tests in `tests/smoke.test.js`).
+    - **Optical performance & accessibility boundaries:**
+      - `backdrop-filter` is applied **only** on static panels (`.liquid-glass`, `.liquid-glass-thick`, floating dock, modals, toasts, static cards) and **never** on moving game layers (corridor SVG, shaking game stage, 3D-flipping flashcard faces, game tiles, keyboard keys).
+      - Entering `#/games/class13` automatically switches `html[data-theme]` to `"dark"` and restores the previous theme on `unmount()`.
+      - Both **安心模式** (`html[data-calm-mode="true"]`) and `prefers-reduced-motion: reduce` immediately disable `.tube-breath`, `.dust-drift`, and 3D flashcard tilt.
+      - User-adjustable blur slider (`2–20 px`, default `7 px`, `settings.glassBlur`) binds live to `--lg-blur` in Settings and `#/styleguide`.
+      - Zero Tailwind CDN; pure vanilla CSS + classic IIFE `js/ui/liquid-glass.js` keeping `file://` double-click support and initial JS budget well under `300 KB`.
+

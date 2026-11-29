@@ -4,27 +4,28 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>After School · Automated Tests</title>
+  <link rel="stylesheet" href="../css/tokens.css">
   <style>
-    :root {
-      --bg: #F6F1E7;
-      --surface: #FFFDF8;
-      --ink: #1F1A17;
-      --muted: #6B625A;
-      --line: #E4DCCD;
-      --highlight: #F5D547;
-      --correct: #2F7A4B;
-      --wrong: #C2412D;
+    .tr-page {
+      --tr-bg: #F6F1E7;
+      --tr-surface: #FFFDF8;
+      --tr-ink: #1F1A17;
+      --tr-muted: #6B625A;
+      --tr-line: #E4DCCD;
+      --tr-highlight: #F5D547;
+      --tr-correct: #2F7A4B;
+      --tr-wrong: #C2412D;
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
     }
 
-    body {
+    body.tr-page {
       margin: 0;
       min-height: 100dvh;
-      background: var(--bg);
-      color: var(--ink);
+      background: var(--tr-bg);
+      color: var(--tr-ink);
       font-family: system-ui, "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
       font-size: 16px;
       line-height: 1.6;
@@ -43,7 +44,7 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--tr-line);
       padding-bottom: 16px;
       margin-bottom: 20px;
     }
@@ -54,17 +55,17 @@
     }
 
     a {
-      color: var(--ink);
+      color: var(--tr-ink);
     }
 
     a:focus-visible {
-      outline: 3px solid var(--highlight);
+      outline: 3px solid var(--tr-highlight);
       outline-offset: 2px;
     }
 
     .summary {
-      background: var(--surface);
-      border: 1px solid var(--line);
+      background: var(--tr-surface);
+      border: 1px solid var(--tr-line);
       border-radius: 12px;
       padding: 16px;
       margin-bottom: 20px;
@@ -73,16 +74,16 @@
     }
 
     .summary.pass {
-      border-left: 6px solid var(--correct);
+      border-left: 6px solid var(--tr-correct);
     }
 
     .summary.fail {
-      border-left: 6px solid var(--wrong);
+      border-left: 6px solid var(--tr-wrong);
     }
 
     .suite {
-      background: var(--surface);
-      border: 1px solid var(--line);
+      background: var(--tr-surface);
+      border: 1px solid var(--tr-line);
       border-radius: 12px;
       padding: 16px;
       margin-bottom: 16px;
@@ -98,7 +99,7 @@
       gap: 10px;
       align-items: flex-start;
       padding: 8px 0;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid var(--tr-line);
       overflow-wrap: anywhere;
     }
 
@@ -108,22 +109,22 @@
     }
 
     .mark.pass {
-      color: var(--correct);
+      color: var(--tr-correct);
     }
 
     .mark.fail {
-      color: var(--wrong);
+      color: var(--tr-wrong);
     }
 
     .err {
-      color: var(--wrong);
+      color: var(--tr-wrong);
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 14px;
       margin-top: 4px;
     }
   </style>
 </head>
-<body>
+<body class="tr-page">
   <main class="wrap">
     <header>
       <h1>After School · Test Runner</h1>
@@ -174,6 +175,7 @@
 
   <!-- UI components -->
   <script src="../js/ui/icons.js"></script>
+  <script src="../js/ui/liquid-glass.js"></script>
   <script src="../js/ui/toast.js"></script>
   <script src="../js/ui/modal.js"></script>
   <script src="../js/ui/stamp.js"></script>

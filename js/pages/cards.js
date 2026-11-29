@@ -247,7 +247,7 @@
           },
         }, [App.icons.svg('speaker')]);
 
-        return el('article', { className: 'card-tile' }, [
+        return el('article', { className: 'card-tile liquid-glass' }, [
           el('div', { className: 'card-tile-head' }, [
             el('a', {
               className: 'card-tile-word',
@@ -324,7 +324,7 @@
           }, [el('span', { className: 'btn-label', text: _t('cards.add') })]),
         ]),
       ]),
-      el('section', { className: 'cards-toolbar' }, [
+      el('section', { className: 'cards-toolbar surface-card liquid-glass' }, [
         el('div', { className: 'cards-controls' }, [searchInput, deckSelect, boxSelect, tagSelect, sortSelect]),
         el('div', { className: 'cards-chip-row' }, [mineChip, hiddenChip, countEl]),
       ]),

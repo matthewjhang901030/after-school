@@ -73,7 +73,7 @@
     );
 
     const dialog = el('div', {
-      className: 'modal-dialog',
+      className: 'modal-dialog liquid-glass-thick',
       role: 'dialog',
       'aria-modal': 'true',
       'aria-labelledby': 'as-modal-title',

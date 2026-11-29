@@ -4,11 +4,13 @@
    ============================================================ */
 
 .c13-start-hero {
-  background: var(--surface);
+  background: var(--lg-tint);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
@@ -18,7 +20,8 @@
   margin: 0;
   padding: var(--space-3) var(--space-4);
   border-left: 3px solid var(--wrong);
-  background: var(--bg);
+  background: var(--lg-tint-elevated);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   font-family: var(--font-zh-card);
   color: var(--ink);
 }
@@ -133,6 +136,11 @@
   }
 }
 
+html[data-calm-mode="true"] .c13-stage.is-shaking,
+html[data-calm-mode="true"] .c13-stage.c13-flicker .c13-corridor-wrap {
+  animation: none;
+}
+
 /* 安心模式: calm stationery readability, zero horror visuals */
 .c13-stage[data-safe-mode="true"] .c13-corridor-wrap {
   background: var(--bg);
@@ -186,7 +194,10 @@
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: var(--surface);
+  background: var(--lg-tint);
+  box-shadow: var(--shadow-1);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
 }
 
 .c13-supply-slots {
@@ -300,10 +311,13 @@
 }
 
 .c13-projector {
-  background: var(--surface);
-  border: 1.5px solid var(--ink);
+  background: var(--lg-tint-elevated);
+  border: 1.5px solid var(--line-strong);
   border-radius: var(--radius-lg);
   padding: var(--space-4);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -412,10 +426,13 @@
 }
 
 .c13-end-hero {
-  background: var(--surface);
+  background: var(--lg-tint);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   text-align: center;
   margin-bottom: var(--space-4);
 }

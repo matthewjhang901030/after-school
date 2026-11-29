@@ -4,10 +4,13 @@
    ============================================================ */
 
 .ai-panel {
-  background: var(--bg);
+  background: var(--lg-tint);
   border: 1px solid var(--line-strong);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   padding: var(--space-4);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -70,7 +73,7 @@
   padding: var(--space-3);
   border-radius: var(--radius-md);
   border: 1px dashed var(--line-strong);
-  background: var(--surface);
+  background: var(--lg-tint-elevated);
   font-size: var(--text-small);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -86,7 +89,7 @@
   padding: var(--space-3);
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--lg-tint-elevated);
   overflow-wrap: anywhere;
 }
 

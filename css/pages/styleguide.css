@@ -58,7 +58,8 @@
   padding: var(--space-3);
   border-radius: var(--radius-md);
   border: 1px solid var(--line);
-  background-color: var(--surface);
+  background: var(--lg-tint);
+  box-shadow: var(--shadow-1);
 }
 
 .sg-swatch-chip {
@@ -83,5 +84,13 @@
   padding: var(--space-3);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background-color: var(--surface);
+  background: var(--lg-tint-elevated);
+}
+
+.sg-glass-demo {
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-height: 156px;
 }

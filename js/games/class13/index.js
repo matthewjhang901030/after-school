@@ -28,6 +28,7 @@
   let _atmosphere = null;
   let _timers = [];
   let _keydownHandler = null;
+  let _prevTheme = null;
 
   function _t(key, params) {
     return App.i18n ? App.i18n.t(key, params) : key;
@@ -91,6 +92,14 @@
   function mount(root) {
     _root = root;
     _cleanup();
+
+    // Auto-switch to 00:13 dark mood on entry; restore previous theme on unmount()
+    if (typeof document !== 'undefined' && document.documentElement) {
+      if (_prevTheme === null) {
+        _prevTheme = document.documentElement.getAttribute('data-theme') || 'light';
+      }
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
 
     const { el } = App.dom;
     const cardsStore = App.store && App.store.cards;
@@ -837,7 +846,7 @@
           el('h1', { className: 'page-title', text: _t('games.class13.name') }),
           best !== null ? el('span', { className: 'wall-best-pill', text: `${_t('games.personal_best')} ${best}` }) : null,
         ]),
-        el('section', { className: 'c13-start-hero' }, [
+        el('section', { className: 'c13-start-hero liquid-glass' }, [
           el('p', { className: 'c13-broadcast-quote', text: _t('class13.intro_announcement') }),
           el('p', { className: 'text-body', style: 'margin: 0;', text: _t('class13.rules_short') }),
           el('div', { className: 'c13-rule-pills' }, [
@@ -1118,7 +1127,7 @@
         : null;
 
       return el('main', { className: 'page-container', role: 'main', id: 'main-content' }, [
-        el('section', { className: 'c13-end-hero', 'data-c13-end': 'true' }, [
+        el('section', { className: 'c13-end-hero liquid-glass', 'data-c13-end': 'true' }, [
           el('div', { className: 'stamp' + (didWin ? '' : ' c13-stamp--fail'), text: stampText }),
           el('h1', { className: 'page-title', style: 'margin: var(--space-3) 0 var(--space-1);', text: _t('class13.end_title') }),
           el('p', { className: 'text-muted', text: _t('class13.end_summary', { periods: periodsSurvived, score: totalScore, acc: accuracyPct }) }),
@@ -1205,6 +1214,10 @@
 
   function unmount() {
     _cleanup();
+    if (_prevTheme !== null && typeof document !== 'undefined' && document.documentElement) {
+      document.documentElement.setAttribute('data-theme', _prevTheme);
+      _prevTheme = null;
+    }
     _root = null;
   }
 

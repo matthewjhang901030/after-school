@@ -286,7 +286,7 @@
           ]),
           el('div', { className: 'detail-layout' }, [
             flashcard.root,
-            el('section', { className: 'detail-panel' }, [
+            el('section', { className: 'detail-panel liquid-glass' }, [
               el('div', { className: 'tabs', role: 'tablist' }, [infoTabBtn, histTabBtn]),
               panelBody,
               el('div', { className: 'detail-actions' }, actionButtons),

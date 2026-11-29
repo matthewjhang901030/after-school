@@ -1,5 +1,6 @@
 /* ============================================================
-   App shell layout: nav (bottom bar / left sidebar) + main content
+   App shell layout: floating Liquid Glass pill dock (mobile)
+   and floating glass sidebar rail (desktop >= 1024px)
    ============================================================ */
 
 /* ── Skip link (keyboard accessibility) ───────────────────── */
@@ -22,15 +23,17 @@
 
 /* ── Layout container ─────────────────────────────────────── */
 .app-shell {
+  position: relative;
+  z-index: var(--z-base);
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
 }
 
-/* Content area fills remaining space above/beside the nav */
+/* Content area clears floating pill dock on phone/tablet */
 .app-content {
   flex: 1 1 auto;
-  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   overflow-x: hidden;
 }
 
@@ -54,30 +57,39 @@ body.is-offline .offline-indicator {
   display: block;
 }
 
-/* ── Bottom tab bar (phone < 640px and tablet 640–1023px) ─── */
+/* ── Floating Bottom Pill Dock (< 1024px) ─────────────────── */
 .app-nav {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 440px);
   z-index: var(--z-nav);
-  background: var(--surface);
-  border-top: 1px solid var(--line);
+  background: var(--lg-tint-pill);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
   display: flex;
-  height: calc(56px + env(safe-area-inset-bottom, 0px));
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-  box-shadow: var(--shadow-1);
+  align-items: center;
+  padding: 5px;
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
 }
 
 .nav-items {
+  position: relative;
   display: flex;
   flex: 1;
+  align-items: center;
   list-style: none;
   margin: 0;
   padding: 0;
+  width: 100%;
 }
 
 .nav-item {
+  position: relative;
+  z-index: 1;
   flex: 1;
   min-width: 0;
 }
@@ -87,21 +99,27 @@ body.is-offline .offline-indicator {
 }
 
 .nav-link {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
   width: 100%;
-  height: 56px;
+  height: 52px;
   padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
   color: var(--muted);
   text-decoration: none;
-  font: 700 var(--text-small) var(--font-sans);
+  font: 700 13px var(--font-sans);
   line-height: 1.1;
   white-space: nowrap;
-  transition: color var(--dur-fast) var(--ease-out);
+  transition: color var(--dur-fast) var(--spring-smooth), transform 280ms var(--spring-gel);
   -webkit-tap-highlight-color: transparent;
+}
+
+.nav-link:active {
+  transform: scale(0.95);
 }
 
 .nav-link .nav-icon {
@@ -114,23 +132,16 @@ body.is-offline .offline-indicator {
   color: var(--ink);
 }
 
-.nav-link.is-active .nav-icon {
-  background: var(--highlight);
-  color: var(--on-highlight);
-  border-radius: var(--radius-pill);
-  padding: 2px;
-}
-
 .nav-link:focus-visible {
   outline: 3px solid var(--highlight);
   outline-offset: -3px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
 }
 
-/* Keep toasts above bottom bar on phone & tablet */
+/* Keep toasts above floating pill dock on phone & tablet */
 @media (max-width: 1023px) {
   body:not(.is-in-game) .toast-stack {
-    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -142,8 +153,11 @@ body.is-offline .offline-indicator {
   left: 0;
   right: 0;
   z-index: var(--z-nav);
-  height: 52px;
-  background: var(--surface);
+  height: 54px;
+  border-radius: 0;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
   border-bottom: 1px solid var(--line);
   align-items: center;
   padding: 0 var(--space-4);
@@ -160,7 +174,7 @@ body.is-in-game .game-hud {
 
 body.is-in-game .app-content {
   margin-left: 0;
-  padding-top: 52px;
+  padding-top: 56px;
   padding-bottom: 0;
 }
 
@@ -175,13 +189,14 @@ body.is-in-game .app-content {
   gap: var(--space-2);
   font: 700 var(--text-small) var(--font-sans);
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   min-height: 44px;
 }
 
 .game-hud-exit:hover {
   color: var(--wrong);
-  border-color: var(--line);
+  border-color: var(--line-strong);
+  background: var(--lg-tint);
 }
 
 .game-hud-score {
@@ -193,7 +208,7 @@ body.is-in-game .app-content {
 /* Mobile: hide brand, desktop: show it */
 .nav-brand { display: none; }
 
-/* ── Desktop sidebar (≥ 1024px) ───────────────────────────── */
+/* ── Floating Glass Sidebar Rail (Desktop >= 1024px) ──────── */
 @media (min-width: 1024px) {
   .app-shell {
     flex-direction: row;
@@ -201,21 +216,23 @@ body.is-in-game .app-content {
 
   .app-nav {
     position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
+    top: 14px;
+    left: 14px;
+    bottom: 14px;
     right: auto;
-    width: 220px;
-    height: 100dvh;
+    transform: none;
+    width: 224px;
+    height: auto;
     flex-direction: column;
-    border-top: none;
-    border-right: 1px solid var(--line);
-    box-shadow: var(--shadow-1);
-    padding-bottom: 0;
+    align-items: stretch;
+    border-radius: var(--radius-lg);
+    padding: 0;
+    background: var(--lg-tint);
+    box-shadow: var(--lg-shadow);
   }
 
   .app-content {
-    margin-left: 220px;
+    margin-left: 252px;
     padding-bottom: 0;
   }
 
@@ -236,7 +253,9 @@ body.is-in-game .app-content {
 
   .nav-items {
     flex-direction: column;
-    padding-top: var(--space-4);
+    align-items: stretch;
+    padding: var(--space-3) var(--space-2);
+    gap: 2px;
     overflow-y: auto;
   }
 
@@ -252,23 +271,19 @@ body.is-in-game .app-content {
     flex-direction: row;
     justify-content: flex-start;
     gap: var(--space-3);
-    height: 48px;
+    height: 46px;
     padding: 0 var(--space-4);
     font-size: var(--text-small);
     border-radius: var(--radius-md);
-    margin: 2px var(--space-2);
-    width: calc(100% - var(--space-4));
+    width: 100%;
   }
 
-  .nav-link.is-active {
-    background: var(--highlight);
-    color: var(--on-highlight);
+  .nav-link:focus-visible {
+    border-radius: var(--radius-md);
   }
 
-  .nav-link.is-active .nav-icon {
-    background: none;
-    border-radius: 0;
-    padding: 0;
+  .app-nav .liquid-lens-pill {
+    border-radius: var(--radius-md);
   }
 }
 
@@ -318,15 +333,19 @@ body.is-in-game .app-content {
 }
 
 .bento-block {
-  background: var(--surface);
+  position: relative;
+  background: var(--lg-tint);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: var(--space-6);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
   overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  isolation: isolate;
 }
 
 .bento-block--large {
@@ -348,23 +367,31 @@ body.is-in-game .app-content {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background: var(--line);
+  background: var(--lg-tint);
+  box-shadow: var(--lg-shadow);
+  backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
+  -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));
 }
 
 .toc-item {
-  background: var(--surface);
+  background: transparent;
+  border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   gap: var(--space-4);
   padding: var(--space-4) var(--space-6);
   text-decoration: none;
   color: var(--ink);
-  transition: background var(--dur-fast) var(--ease-out);
+  transition: background var(--dur-fast) var(--spring-smooth), transform 280ms var(--spring-gel);
   min-height: 72px;
 }
 
+.toc-list > li:last-child .toc-item {
+  border-bottom: 0;
+}
+
 .toc-item:hover {
-  background: var(--bg);
+  background: var(--lg-tint-elevated);
 }
 
 .toc-item:focus-visible {
@@ -403,7 +430,9 @@ body.is-in-game .app-content {
 
 /* ── Semantic app footer (sibling landmark, hidden in games) ─ */
 .app-footer {
-  padding: var(--space-4) var(--space-4) calc(72px + env(safe-area-inset-bottom, 0px));
+  position: relative;
+  z-index: var(--z-base);
+  padding: var(--space-4) var(--space-4) calc(92px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: var(--text-small);
@@ -412,7 +441,7 @@ body.is-in-game .app-content {
 
 @media (min-width: 1024px) {
   .app-footer {
-    margin-left: 220px;
+    margin-left: 252px;
     padding: var(--space-4) var(--space-8);
     text-align: left;
   }

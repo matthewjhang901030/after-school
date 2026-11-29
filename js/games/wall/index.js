@@ -581,7 +581,7 @@
           el('div', { className: 'page-header' }, [
             el('h1', { className: 'page-title', text: _t('games.wall.name') }),
           ]),
-          el('section', { className: 'wall-start-hero', 'data-wall-phase': 'start' }, [
+          el('section', { className: 'wall-start-hero liquid-glass', 'data-wall-phase': 'start' }, [
             el('p', { style: 'margin: 0;', text: _t('wall.rules_short') }),
             el('div', { className: 'wall-start-meta' }, [
               el('div', { className: 'skill-tabs' }, skillTabs),
@@ -633,7 +633,7 @@
         }));
       }
 
-      const statusBar = el('div', { className: 'wall-status-bar' }, [
+      const statusBar = el('div', { className: 'wall-status-bar liquid-glass' }, [
         el('div', { className: 'wall-mistakes', 'aria-label': _t('wall.mistakes_left', { n: mistakesLeft }) }, [
           el('span', { text: _t('wall.mistakes_label') }),
           el('span', { className: 'wall-dots' }, dots),
@@ -826,7 +826,7 @@
 
       _root.replaceChildren(
         el('main', { className: 'page-container', role: 'main', id: 'main-content' }, [
-          el('section', { className: 'wall-end-card', 'data-wall-phase': 'end' }, [
+          el('section', { className: 'wall-end-card liquid-glass', 'data-wall-phase': 'end' }, [
             el('div', { className: 'wall-end-head' }, [
               App.stamp ? App.stamp.create({ title: stampTitle, sub: today, animate: true }) : null,
               el('h1', { className: 'review-summary-title', text: wallTitle(activeWall) }),

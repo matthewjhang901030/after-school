@@ -19,7 +19,9 @@
         el('div', { className: 'page-header' }, [
           el('h1', { className: 'page-title', text: t('stats.title') }),
         ]),
-        el('p', { className: 'text-muted', text: t('empty.stats') }),
+        el('div', { className: 'surface-card liquid-glass' }, [
+          el('p', { className: 'text-muted', style: 'margin: 0;', text: t('empty.stats') }),
+        ]),
       ])
     );
   }

@@ -66,7 +66,7 @@
 
     const speakBtn = el('button', {
       type: 'button',
-      className: 'btn btn-secondary btn-icon',
+      className: 'btn btn-secondary btn-icon gel-interactive',
       title: speakLabel,
       'aria-label': speakLabel,
       onClick: (ev) => {
@@ -79,7 +79,7 @@
 
     const slowBtn = el('button', {
       type: 'button',
-      className: 'btn btn-secondary btn-icon',
+      className: 'btn btn-secondary btn-icon gel-interactive',
       title: slowLabel,
       'aria-label': slowLabel,
       onClick: (ev) => {
@@ -111,7 +111,7 @@
     }
 
     const frontFace = el('div', { className: 'flashcard-face flashcard-face--front' }, [
-      el('span', { className: 'flashcard-ring-hole', 'aria-hidden': 'true' }),
+      el('span', { className: 'flashcard-ring-hole ring-hole', 'aria-hidden': 'true' }),
       el('div', { className: 'flashcard-head' }, [tabsEl]),
       el('div', { className: 'flashcard-center' }, [
         wordEl,
@@ -125,7 +125,7 @@
 
     const historyBtn = el('button', {
       type: 'button',
-      className: 'btn btn-ghost',
+      className: 'btn btn-ghost gel-interactive',
       text: _t('cards.history', '學習紀錄'),
       onClick: (ev) => {
         ev.stopPropagation();
@@ -134,7 +134,7 @@
     });
 
     const backFace = el('div', { className: 'flashcard-face flashcard-face--back' }, [
-      el('span', { className: 'flashcard-ring-hole', 'aria-hidden': 'true' }),
+      el('span', { className: 'flashcard-ring-hole ring-hole', 'aria-hidden': 'true' }),
       el('div', { className: 'flashcard-head' }, [
         card.pos ? el('span', { className: 'flashcard-pos', text: card.pos }) : null,
       ]),
@@ -209,7 +209,30 @@
       }
     });
 
-    const root = el('div', { className: 'flashcard-scene' }, [cardEl]);
+    const tiltWrap = el('div', { className: 'flashcard-tilt' }, [cardEl]);
+    const root = el('div', { className: 'flashcard-scene' }, [tiltWrap]);
+
+    // Gentle pointer-tracked 3D tilt (disabled in Calm Mode or prefers-reduced-motion)
+    root.addEventListener('pointermove', (ev) => {
+      if (App.glass && App.glass.isMotionReduced()) {
+        root.style.setProperty('--tilt-x', '0deg');
+        root.style.setProperty('--tilt-y', '0deg');
+        return;
+      }
+      if (ev.pointerType === 'touch') return;
+      const rect = root.getBoundingClientRect();
+      if (!rect || !rect.width || !rect.height) return;
+      const nx = ((ev.clientX - rect.left) / rect.width) - 0.5;
+      const ny = ((ev.clientY - rect.top) / rect.height) - 0.5;
+      root.style.setProperty('--tilt-x', (-ny * 7).toFixed(2) + 'deg');
+      root.style.setProperty('--tilt-y', (nx * 7).toFixed(2) + 'deg');
+    }, { passive: true });
+
+    root.addEventListener('pointerleave', () => {
+      root.style.setProperty('--tilt-x', '0deg');
+      root.style.setProperty('--tilt-y', '0deg');
+    }, { passive: true });
+
     return { root, flip, isFlipped: () => flipped, setTtsDisabled };
   }
 

@@ -59,7 +59,7 @@
 
       return el('li', {}, [
         el('a', {
-          className: 'toc-item',
+          className: 'toc-item gel-interactive',
           href: g.href,
           'data-nav-link': g.href,
         }, [
@@ -79,7 +79,7 @@
         el('div', { className: 'page-header' }, [
           el('h1', { className: 'page-title', text: t('games.title') }),
         ]),
-        el('ul', { className: 'toc-list', role: 'list' }, tocItems),
+        el('ul', { className: 'toc-list liquid-glass', role: 'list' }, tocItems),
       ])
     );
   }

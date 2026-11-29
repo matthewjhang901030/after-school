@@ -117,7 +117,7 @@
         ].join(' · ');
 
         const attrs = {
-          className: 'ai-panel',
+          className: 'ai-panel liquid-glass',
           'data-ai-attempt-item': 'true',
         };
         if (idx === 0) attrs['data-ai-last-attempt'] = 'true';
